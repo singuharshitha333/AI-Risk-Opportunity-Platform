@@ -426,31 +426,63 @@ c.metric(
 # ---------------- SCENARIO INTERPRETATION ----------------
 st.markdown("### 7. Scenario Interpretation")
 
+
+scenario_message = ""
+
 if adjustment > 0:
-    st.info(
+    scenario_message = (
         f"This scenario adds {adjustment:.2f} points to every occupation. "
         "It is an illustrative increase, not evidence that AI adoption "
         "or job losses will increase by this amount."
     )
 
 elif adjustment < 0:
-    st.info(
+    scenario_message = (
         f"This scenario subtracts {abs(adjustment):.2f} points from every "
         "occupation. It does not demonstrate that occupations are becoming "
         "safer or less affected by AI."
     )
 
 else:
-    st.info(
+    scenario_message = (
         "Baseline selected: the simulated scores equal the original scores."
     )
 
-st.warning(
-    "Important limitation: this is a user-defined mathematical scenario, "
-    "not a forecast. It does not model real-world AI adoption, job losses, "
-    "future hiring, or changes in task composition. Exposure scores are "
-    "not probabilities of job loss."
+st.markdown(
+    f"""
+    <div style="
+        background-color: #162235;
+        border: 1px solid #1E8A8A;
+        border-left: 4px solid #1E8A8A;
+        padding: 18px 22px;
+        border-radius: 10px;
+        margin: 16px 0;
+    ">
+        <p style="color: #F1F5F9 !important; margin: 0;">
+            {scenario_message}
+        </p>
+    </div>
+
+    <div style="
+        background-color: #162235;
+        border: 1px solid #B68A45;
+        border-left: 4px solid #B68A45;
+        padding: 18px 22px;
+        border-radius: 10px;
+        margin: 16px 0;
+    ">
+        <p style="color: #F1F5F9 !important; margin: 0;">
+            <strong>Important limitation:</strong>
+            This is a user-defined mathematical scenario, not a forecast.
+            It does not model real-world AI adoption, job losses, future
+            hiring, or changes in task composition. Exposure scores are
+            not probabilities of job loss.
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True
 )
+
 
 # ---------------- DATA TABLE ----------------
 with st.expander("View all original and simulated scores"):
