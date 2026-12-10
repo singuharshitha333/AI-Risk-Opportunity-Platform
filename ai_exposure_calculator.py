@@ -8,21 +8,29 @@ st.set_page_config(
     layout="wide"
 )
 
+
 st.markdown("""
 <style>
 .stApp {
     background-color: #0B1220;
     color: #F1F5F9;
 }
-h1, h2, h3, p, label {
+
+h1, h2, h3, label {
     color: #F1F5F9 !important;
 }
+
+p {
+    color: #F1F5F9;
+}
+
 div[data-testid="stMetric"] {
     background-color: #162235;
     border: 1px solid #1E8A8A;
     padding: 18px;
     border-radius: 12px;
 }
+
 .result-card {
     background-color: #162235;
     border: 1px solid #1E8A8A;
@@ -30,8 +38,15 @@ div[data-testid="stMetric"] {
     border-radius: 12px;
     margin: 12px 0;
 }
+
+/* Keep alert text readable */
+div[data-testid="stAlert"] p {
+    color: #F1F5F9 !important;
+    opacity: 1 !important;
+}
 </style>
 """, unsafe_allow_html=True)
+
 
 st.title("🤖 AI Risk vs Opportunity Platform")
 st.subheader("AI Occupation Exposure Calculator")
@@ -134,15 +149,34 @@ st.markdown("### 3. Score Interpretation")
 st.markdown(f"**Result:** {category}")
 st.write(explanation)
 
-st.info(
-    "A positive score does not automatically mean high job-loss risk, "
-    "and a negative score does not mean an occupation is immune to AI."
-)
-
-st.warning(
-    "These are relative exposure scores, not probabilities of job loss "
-    "or forecasts of future employment."
-)
+st.markdown("""
+<div style="
+    background-color: #162235;
+    border: 1px solid #1E8A8A;
+    border-left: 4px solid #1E8A8A;
+    padding: 18px 22px;
+    border-radius: 10px;
+    margin: 16px 0;
+">
+    <p style="color: #F1F5F9 !important; margin: 0;">
+        A positive score does not automatically mean high job-loss risk,
+        and a negative score does not mean an occupation is immune to AI.
+    </p>
+</div>
+<div style="
+    background-color: #162235;
+    border: 1px solid #B68A45;
+    border-left: 4px solid #B68A45;
+    padding: 18px 22px;
+    border-radius: 10px;
+    margin: 16px 0;
+">
+    <p style="color: #F1F5F9 !important; margin: 0;">
+        These are relative exposure scores, not probabilities of job loss
+        or forecasts of future employment.
+    </p>
+</div>
+""", unsafe_allow_html=True)
 
 with st.expander("View occupation dataset"):
     st.dataframe(
